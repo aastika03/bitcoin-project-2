@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics - BitcoinPro</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar" data-aos="fade-down">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fab fa-bitcoin"></i>
+                <span>BitcoinPro</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Dashboard</a></li>
+                <li><a href="analytics.html" class="nav-link active">Analytics</a></li>
+                <li><a href="predictions.html" class="nav-link">Predictions</a></li>
+                <li><a href="portfolio.html" class="nav-link">Portfolio</a></li>
+                <li><a href="news.html" class="nav-link">News</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="theme-toggle" onclick="toggleTheme()">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="login-btn" onclick="showLogin()">Login</button>
+                <button class="signup-btn" onclick="showSignup()">Sign Up</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <section class="page-header" data-aos="fade-up">
+            <h1><i class="fas fa-chart-line"></i> Advanced Analytics</h1>
+            <p>Deep dive into Bitcoin market data with professional analytical tools</p>
+        </section>
+
+        <section class="analytics-grid" data-aos="fade-up" data-aos-delay="200">
+            <div class="chart-container large">
+                <div class="chart-header">
+                    <h3>Historical Price Analysis</h3>
+                    <div class="chart-info">
+                        <i class="fas fa-info-circle" title="Comprehensive price history with moving averages"></i>
+                    </div>
+                </div>
+                <canvas id="historicalChart"></canvas>
+                <div class="chart-description">
+                    <p>This comprehensive chart displays Bitcoin's historical price data with animated moving averages and trend lines. The smooth animations help identify long-term patterns and market cycles.</p>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h3>Volatility Index</h3>
+                    <div class="chart-info">
+                        <i class="fas fa-info-circle" title="Market volatility with animated indicators"></i>
+                    </div>
+                </div>
+                <canvas id="volatilityChart"></canvas>
+                <div class="chart-description">
+                    <p>Animated volatility indicators with color-coded zones showing market stability levels and risk assessment through dynamic visual effects.</p>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h3>Trading Patterns</h3>
+                    <div class="chart-info">
+                        <i class="fas fa-info-circle" title="Pattern recognition with animated highlights"></i>
+                    </div>
+                </div>
+                <canvas id="patternsChart"></canvas>
+                <div class="chart-description">
+                    <p>Interactive pattern recognition chart with animated highlights showing support and resistance levels with smooth transition effects.</p>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h3>Market Sentiment</h3>
+                    <div class="chart-info">
+                        <i class="fas fa-info-circle" title="Sentiment analysis with animated gauges"></i>
+                    </div>
+                </div>
+                <canvas id="sentimentChart"></canvas>
+                <div class="chart-description">
+                    <p>Animated sentiment gauge displaying market mood with smooth needle movements and color transitions based on social media and news analysis.</p>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h3>Correlation Matrix</h3>
+                    <div class="chart-info">
+                        <i class="fas fa-info-circle" title="Asset correlations with animated heatmap"></i>
+                    </div>
+                </div>
+                <canvas id="correlationChart"></canvas>
+                <div class="chart-description">
+                    <p>Interactive correlation heatmap with animated color transitions showing relationships between Bitcoin and other financial assets.</p>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h3>Technical Indicators</h3>
+                    <div class="chart-info">
+                        <i class="fas fa-info-circle" title="RSI, MACD, and other indicators with animations"></i>
+                    </div>
+                </div>
+                <canvas id="technicalChart"></canvas>
+                <div class="chart-description">
+                    <p>Comprehensive technical analysis with animated RSI, MACD, and Bollinger Bands featuring smooth transitions and interactive tooltips.</p>
+                </div>
+            </div>
+
+            <!-- Side Chart to fill space after Technical Indicators -->
+            <div class="chart-container" data-aos="fade-left" data-aos-delay="100">
+                <div class="chart-header">
+                    <h3>On-chain Activity</h3>
+                    <div class="chart-info">
+                        <i class="fas fa-info-circle" title="Active addresses and transaction count"></i>
+                    </div>
+                </div>
+                <canvas id="onchainChart"></canvas>
+                <div class="chart-description">
+                    <p>Animated dual-axis chart showing active addresses and transaction counts to complement technical indicators.</p>
+                </div>
+            </div>
+
+            <!-- Fill empty space: Miner Revenue (Side) -->
+            <div class="chart-container" data-aos="fade-left" data-aos-delay="150">
+                <div class="chart-header">
+                    <h3>Miner Revenue</h3>
+                    <div class="chart-info">
+                        <i class="fas fa-info-circle" title="Monthly miner revenue in USD"></i>
+                    </div>
+                </div>
+                <canvas id="minerRevenueChart"></canvas>
+                <div class="chart-description">
+                    <p>Monthly miner revenue trend providing insight into network incentives and security.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- New Analytics Summary Section -->
+        <section class="analytics-summary" data-aos="fade-up" data-aos-delay="350">
+            <h2><i class="fas fa-clipboard-list"></i> Summary Insights</h2>
+            <div class="prediction-cards" style="margin-top:1.5rem;">
+                <div class="prediction-card" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="prediction-icon"><i class="fas fa-signal"></i></div>
+                    <h3>Trend Strength</h3>
+                    <div class="prediction-value">High</div>
+                    <div class="prediction-change positive">Bullish</div>
+                    <p>Current momentum indicates a strong uptrend</p>
+                </div>
+                <div class="prediction-card" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="prediction-icon"><i class="fas fa-layer-group"></i></div>
+                    <h3>Model Consensus</h3>
+                    <div class="prediction-value">92%</div>
+                    <div class="prediction-change positive">Agreement</div>
+                    <p>Most models agree on short-term appreciation</p>
+                </div>
+                <div class="prediction-card" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="prediction-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Risk Level</h3>
+                    <div class="prediction-value">Moderate</div>
+                    <div class="prediction-change">Stable</div>
+                    <p>Volatility within expected bounds</p>
+                </div>
+            </div>
+
+            <div class="holdings-table" style="margin-top:2rem;">
+                <h2><i class="fas fa-database"></i> Recent Analytics Signals</h2>
+                <div class="table-container">
+                    <table class="holdings-table-content">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Signal</th>
+                                <th>Indicator</th>
+                                <th>Confidence</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Today</td>
+                                <td>Buy</td>
+                                <td>MACD Cross</td>
+                                <td>88%</td>
+                                <td><span class="status-badge excellent">Strong</span></td>
+                            </tr>
+                            <tr>
+                                <td>Yesterday</td>
+                                <td>Hold</td>
+                                <td>RSI 55</td>
+                                <td>74%</td>
+                                <td><span class="status-badge good">Moderate</span></td>
+                            </tr>
+                            <tr>
+                                <td>2 days ago</td>
+                                <td>Buy</td>
+                                <td>Golden Cross</td>
+                                <td>91%</td>
+                                <td><span class="status-badge excellent">Strong</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Chatbot -->
+    <div class="chatbot-container" id="chatbot">
+        <div class="chatbot-header" onclick="toggleChat()">
+            <i class="fas fa-comments"></i>
+            <span>AI Assistant</span>
+            <i class="fas fa-chevron-up" id="chatbot-toggle"></i>
+        </div>
+        <div class="chatbot-body" id="chatbot-body">
+            <div class="chat-messages" id="chat-messages">
+                <div class="bot-message">
+                    <div class="message-avatar"><i class="fas fa-robot"></i></div>
+                    <div class="message-content">I can help you understand these analytics charts and indicators!</div>
+                </div>
+            </div>
+            <div class="chat-input-container">
+                <input type="text" id="chat-input" placeholder="Ask about analytics...">
+                <button onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content" data-aos="zoom-in">
+            <span class="close" onclick="closeModal('loginModal')">&times;</span>
+            <h2><i class="fas fa-sign-in-alt"></i> Login</h2>
+            <form class="auth-form">
+                <div class="form-group">
+                    <input type="email" placeholder="Email" required>
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <div class="form-group">
+                    <input type="password" placeholder="Password" required>
+                    <i class="fas fa-lock"></i>
+                </div>
+                <button type="submit" class="auth-btn">Login</button>
+                <p>Don't have an account? <a href="#" onclick="switchToSignup()">Sign up</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div class="modal" id="signupModal">
+        <div class="modal-content" data-aos="zoom-in">
+            <span class="close" onclick="closeModal('signupModal')">&times;</span>
+            <h2><i class="fas fa-user-plus"></i> Sign Up</h2>
+            <form class="auth-form">
+                <div class="form-group">
+                    <input type="text" placeholder="Full Name" required>
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="form-group">
+                    <input type="email" placeholder="Email" required>
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <div class="form-group">
+                    <input type="password" placeholder="Password" required>
+                    <i class="fas fa-lock"></i>
+                </div>
+                <button type="submit" class="auth-btn">Sign Up</button>
+                <p>Already have an account? <a href="#" onclick="switchToLogin()">Login</a></p>
+            </form>
+        </div>
+    </div>
+
+    <script src="analytics.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

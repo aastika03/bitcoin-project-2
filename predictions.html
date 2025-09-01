@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Predictions - BitcoinPro</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar" data-aos="fade-down">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fab fa-bitcoin"></i>
+                <span>BitcoinPro</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Dashboard</a></li>
+                <li><a href="analytics.html" class="nav-link">Analytics</a></li>
+                <li><a href="predictions.html" class="nav-link active">Predictions</a></li>
+                <li><a href="portfolio.html" class="nav-link">Portfolio</a></li>
+                <li><a href="news.html" class="nav-link">News</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="theme-toggle" onclick="toggleTheme()">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="notification-btn" onclick="toggleNotifications()">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge" id="notificationBadge">0</span>
+                </button>
+                <button class="login-btn" onclick="showLogin()">Login</button>
+                <button class="signup-btn" onclick="showSignup()">Sign Up</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Notification Panel -->
+    <div class="notification-panel" id="notificationPanel">
+        <div class="notification-header">
+            <h3><i class="fas fa-bell"></i> Notifications</h3>
+            <button onclick="clearAllNotifications()" class="clear-btn">
+                <i class="fas fa-trash"></i> Clear All
+            </button>
+        </div>
+        <div class="notification-list" id="notificationList">
+            <!-- Notifications will be dynamically added here -->
+        </div>
+    </div>
+
+    <main class="main-content">
+        <section class="page-header" data-aos="fade-up">
+            <h1><i class="fas fa-crystal-ball"></i> AI Predictions</h1>
+            <p>Advanced machine learning models powered Bitcoin price predictions and market forecasts</p>
+        </section>
+
+        <!-- Model Selection Section -->
+        <section class="model-selection" data-aos="fade-up" data-aos-delay="100">
+            <div class="model-selector">
+                <h3><i class="fas fa-brain"></i> Select Prediction Model</h3>
+                <div class="model-buttons">
+                    <button class="model-btn active" data-model="ensemble" onclick="switchModel('ensemble')">
+                        <i class="fas fa-layer-group"></i>
+                        <span>Ensemble</span>
+                        <small>Combined Models</small>
+                    </button>
+                    <button class="model-btn" data-model="lstm" onclick="switchModel('lstm')">
+                        <i class="fas fa-network-wired"></i>
+                        <span>LSTM</span>
+                        <small>Deep Learning</small>
+                    </button>
+                    <button class="model-btn" data-model="arima" onclick="switchModel('arima')">
+                        <i class="fas fa-chart-line"></i>
+                        <span>ARIMA</span>
+                        <small>Time Series</small>
+                    </button>
+                    <button class="model-btn" data-model="prophet" onclick="switchModel('prophet')">
+                        <i class="fas fa-magic"></i>
+                        <span>Prophet</span>
+                        <small>Facebook ML</small>
+                    </button>
+                    <button class="model-btn" data-model="xgboost" onclick="switchModel('xgboost')">
+                        <i class="fas fa-tree"></i>
+                        <span>XGBoost</span>
+                        <small>Gradient Boosting</small>
+                    </button>
+                    <button class="model-btn" data-model="svr" onclick="switchModel('svr')">
+                        <i class="fas fa-cube"></i>
+                        <span>SVR</span>
+                        <small>Support Vector</small>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="predictions-grid" data-aos="fade-up" data-aos-delay="200">
+            <div class="chart-container large">
+                <div class="chart-header">
+                    <h3 id="mainChartTitle">Multi-Model Price Prediction</h3>
+                    <div class="chart-info">
+                        <i class="fas fa-info-circle" title="AI-powered price predictions with confidence intervals"></i>
+                    </div>
+                </div>
+                <canvas id="predictionChart"></canvas>
+                <div class="chart-description">
+                    <p id="mainChartDescription">Advanced machine learning model predictions with animated confidence intervals and trend projections. The smooth animations highlight prediction accuracy and uncertainty ranges.</p>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h3>Model Comparison</h3>
+                    <div class="chart-info">
+                        <i class="fas fa-info-circle" title="Compare different model performances"></i>
+                    </div>
+                </div>
+                <canvas id="modelComparisonChart"></canvas>
+                <div class="chart-description">
+                    <p>Performance comparison across different machine learning models showing accuracy, precision, and recall metrics.</p>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h3>Prediction Confidence</h3>
+                    <div class="chart-info">
+                        <i class="fas fa-info-circle" title="Model confidence levels"></i>
+                    </div>
+                </div>
+                <canvas id="confidenceChart"></canvas>
+                <div class="chart-description">
+                    <p>Confidence levels for each model's predictions with uncertainty quantification and reliability scores.</p>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h3>Model Accuracy</h3>
+                    <div class="chart-info">
+                        <i class="fas fa-info-circle" title="Prediction accuracy metrics with animations"></i>
+                    </div>
+                </div>
+                <canvas id="accuracyChart"></canvas>
+                <div class="chart-description">
+                    <p>Interactive accuracy metrics showing model performance with animated progress bars and real-time validation scores.</p>
+                </div>
+            </div>
+
+            <!-- Side Chart to fill space after Model Accuracy -->
+            <div class="chart-container" data-aos="fade-left" data-aos-delay="100">
+                <div class="chart-header">
+                    <h3>Error Distribution</h3>
+                    <div class="chart-info">
+                        <i class="fas fa-info-circle" title="Prediction error histogram"></i>
+                    </div>
+                </div>
+                <canvas id="errorDistChart"></canvas>
+                <div class="chart-description">
+                    <p>Animated histogram of prediction residuals to visualize bias and variance across models.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Model Performance Cards -->
+        <section class="model-performance" data-aos="fade-up" data-aos-delay="300">
+            <h3><i class="fas fa-trophy"></i> Model Performance Metrics</h3>
+            <div class="performance-grid">
+                <div class="performance-card" data-model="lstm">
+                    <div class="performance-header">
+                        <i class="fas fa-network-wired"></i>
+                        <h4>LSTM Model</h4>
+                    </div>
+                    <div class="performance-metrics">
+                        <div class="metric">
+                            <span class="metric-label">Accuracy</span>
+                            <span class="metric-value">94.2%</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">RMSE</span>
+                            <span class="metric-value">$1,245</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">MAE</span>
+                            <span class="metric-value">$892</span>
+                        </div>
+                    </div>
+                    <div class="performance-status">
+                        <span class="status-badge excellent">Excellent</span>
+                    </div>
+                </div>
+
+                <div class="performance-card" data-model="arima">
+                    <div class="performance-header">
+                        <i class="fas fa-chart-line"></i>
+                        <h4>ARIMA Model</h4>
+                    </div>
+                    <div class="performance-metrics">
+                        <div class="metric">
+                            <span class="metric-label">Accuracy</span>
+                            <span class="metric-value">87.8%</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">RMSE</span>
+                            <span class="metric-value">$2,156</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">MAE</span>
+                            <span class="metric-value">$1,634</span>
+                        </div>
+                    </div>
+                    <div class="performance-status">
+                        <span class="status-badge good">Good</span>
+                    </div>
+                </div>
+
+                <div class="performance-card" data-model="prophet">
+                    <div class="performance-header">
+                        <i class="fas fa-magic"></i>
+                        <h4>Prophet Model</h4>
+                    </div>
+                    <div class="performance-metrics">
+                        <div class="metric">
+                            <span class="metric-label">Accuracy</span>
+                            <span class="metric-value">91.5%</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">RMSE</span>
+                            <span class="metric-value">$1,567</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">MAE</span>
+                            <span class="metric-value">$1,123</span>
+                        </div>
+                    </div>
+                    <div class="performance-status">
+                        <span class="status-badge excellent">Excellent</span>
+                    </div>
+                </div>
+
+                <div class="performance-card" data-model="xgboost">
+                    <div class="performance-header">
+                        <i class="fas fa-tree"></i>
+                        <h4>XGBoost Model</h4>
+                    </div>
+                    <div class="performance-metrics">
+                        <div class="metric">
+                            <span class="metric-label">Accuracy</span>
+                            <span class="metric-value">89.3%</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">RMSE</span>
+                            <span class="metric-value">$1,892</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">MAE</span>
+                            <span class="metric-value">$1,456</span>
+                        </div>
+                    </div>
+                    <div class="performance-status">
+                        <span class="status-badge good">Good</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="prediction-cards" data-aos="fade-up" data-aos-delay="400">
+            <div class="prediction-card" data-aos="flip-up" data-aos-delay="100">
+                <div class="prediction-icon"><i class="fas fa-calendar-day"></i></div>
+                <h3>24H Prediction</h3>
+                <div class="prediction-value" id="prediction24h">$46,850</div>
+                <div class="prediction-change positive" id="change24h">+3.6%</div>
+                <p>High confidence bullish trend expected</p>
+            </div>
+            <div class="prediction-card" data-aos="flip-up" data-aos-delay="200">
+                <div class="prediction-icon"><i class="fas fa-calendar-week"></i></div>
+                <h3>7D Prediction</h3>
+                <div class="prediction-value" id="prediction7d">$48,200</div>
+                <div class="prediction-change positive" id="change7d">+6.5%</div>
+                <p>Strong upward momentum predicted</p>
+            </div>
+            <div class="prediction-card" data-aos="flip-up" data-aos-delay="300">
+                <div class="prediction-icon"><i class="fas fa-calendar-alt"></i></div>
+                <h3>30D Prediction</h3>
+                <div class="prediction-value" id="prediction30d">$52,100</div>
+                <div class="prediction-change positive" id="change30d">+15.2%</div>
+                <p>Long-term growth trajectory</p>
+            </div>
+        </section>
+
+        <!-- Alert Settings Section -->
+        <section class="alert-settings" data-aos="fade-up" data-aos-delay="500">
+            <h3><i class="fas fa-bell"></i> Price Alert Settings</h3>
+            <div class="alert-form">
+                <div class="alert-input-group">
+                    <label for="alertPrice">Price Alert ($)</label>
+                    <input type="number" id="alertPrice" placeholder="Enter target price" min="0" step="0.01">
+                </div>
+                <div class="alert-input-group">
+                    <label for="alertType">Alert Type</label>
+                    <select id="alertType">
+                        <option value="above">Above</option>
+                        <option value="below">Below</option>
+                    </select>
+                </div>
+                <button class="alert-btn" onclick="setPriceAlert()">
+                    <i class="fas fa-plus"></i> Set Alert
+                </button>
+            </div>
+            <div class="active-alerts" id="activeAlerts">
+                <!-- Active alerts will be displayed here -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Chatbot -->
+    <div class="chatbot-container" id="chatbot">
+        <div class="chatbot-header" onclick="toggleChat()">
+            <i class="fas fa-comments"></i>
+            <span>AI Assistant</span>
+            <i class="fas fa-chevron-up" id="chatbot-toggle"></i>
+        </div>
+        <div class="chatbot-body" id="chatbot-body">
+            <div class="chat-messages" id="chat-messages">
+                <div class="bot-message">
+                    <div class="message-avatar"><i class="fas fa-robot"></i></div>
+                    <div class="message-content">Ask me about our AI prediction models and forecasting accuracy!</div>
+                </div>
+            </div>
+            <div class="chat-input-container">
+                <input type="text" id="chat-input" placeholder="Ask about predictions...">
+                <button onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content" data-aos="zoom-in">
+            <span class="close" onclick="closeModal('loginModal')">&times;</span>
+            <h2><i class="fas fa-sign-in-alt"></i> Login</h2>
+            <form class="auth-form">
+                <div class="form-group">
+                    <input type="email" placeholder="Email" required>
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <div class="form-group">
+                    <input type="password" placeholder="Password" required>
+                    <i class="fas fa-lock"></i>
+                </div>
+                <button type="submit" class="auth-btn">Login</button>
+                <p>Don't have an account? <a href="#" onclick="switchToSignup()">Sign up</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div class="modal" id="signupModal">
+        <div class="modal-content" data-aos="zoom-in">
+            <span class="close" onclick="closeModal('signupModal')">&times;</span>
+            <h2><i class="fas fa-user-plus"></i> Sign Up</h2>
+            <form class="auth-form">
+                <div class="form-group">
+                    <input type="text" placeholder="Full Name" required>
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="form-group">
+                    <input type="email" placeholder="Email" required>
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <div class="form-group">
+                    <input type="password" placeholder="Password" required>
+                    <i class="fas fa-lock"></i>
+                </div>
+                <div class="form-group">
+                    <input type="password" placeholder="Confirm Password" data-confirm>
+                    <i class="fas fa-lock"></i>
+                    <button type="button" class="toggle-password" onclick="this.previousElementSibling.type = this.previousElementSibling.type==='password' ? 'text' : 'password'">👁</button>
+                    <div class="form-hint" id="signupConfirmHint"></div>
+                </div>
+                <button type="submit" class="auth-btn">Sign Up</button>
+                <p>Already have an account? <a href="#" onclick="switchToLogin()">Login</a></p>
+            </form>
+        </div>
+    </div>
+
+    <script src="predictions.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

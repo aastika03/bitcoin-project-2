@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News - BitcoinPro</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar" data-aos="fade-down">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fab fa-bitcoin"></i>
+                <span>BitcoinPro</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Dashboard</a></li>
+                <li><a href="analytics.html" class="nav-link">Analytics</a></li>
+                <li><a href="predictions.html" class="nav-link">Predictions</a></li>
+                <li><a href="portfolio.html" class="nav-link">Portfolio</a></li>
+                <li><a href="news.html" class="nav-link active">News</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="theme-toggle" onclick="toggleTheme()">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="login-btn" onclick="showLogin()">Login</button>
+                <button class="signup-btn" onclick="showSignup()">Sign Up</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <section class="page-header" data-aos="fade-up">
+            <h1><i class="fas fa-newspaper"></i> Crypto News & Sentiment</h1>
+            <p>Analyze live sentiment, social buzz, and trending topics in the crypto space</p>
+        </section>
+
+        <section class="news-grid" data-aos="fade-up" data-aos-delay="200">
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h3>News Sentiment</h3>
+                    <div class="chart-info">
+                        <i class="fas fa-info-circle" title="Sentiment mix over time"></i>
+                    </div>
+                </div>
+                <canvas id="newsSentimentChart"></canvas>
+                <div class="chart-description">
+                    <p>Track daily sentiment changes with smooth animations and area blending.</p>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h3>Social Media Buzz</h3>
+                    <div class="chart-info">
+                        <i class="fas fa-info-circle" title="Platform mentions"></i>
+                    </div>
+                </div>
+                <canvas id="socialBuzzChart"></canvas>
+                <div class="chart-description">
+                    <p>Animated bar chart showing mentions across platforms with lively transitions.</p>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h3>News Impact</h3>
+                    <div class="chart-info">
+                        <i class="fas fa-info-circle" title="Impact vs price change"></i>
+                    </div>
+                </div>
+                <canvas id="impactChart"></canvas>
+                <div class="chart-description">
+                    <p>Scatter visualization of how news impact correlates with price moves.</p>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h3>Trending Topics</h3>
+                    <div class="chart-info">
+                        <i class="fas fa-info-circle" title="Topic bubble map"></i>
+                    </div>
+                </div>
+                <canvas id="topicsChart"></canvas>
+                <div class="chart-description">
+                    <p>Playful bubble chart for topics capturing audience attention.</p>
+                </div>
+            </div>
+
+            <!-- Side Chart to fill space after Trending Topics -->
+            <div class="chart-container" data-aos="fade-left" data-aos-delay="100">
+                <div class="chart-header">
+                    <h3>Headline Velocity</h3>
+                    <div class="chart-info">
+                        <i class="fas fa-info-circle" title="Rate of new headlines over time"></i>
+                    </div>
+                </div>
+                <canvas id="headlineVelocityChart"></canvas>
+                <div class="chart-description">
+                    <p>Animated line chart showing rate of new crypto headlines to complement trending topics.</p>
+                </div>
+            </div>
+
+            <!-- Fill empty space: Source Reliability -->
+            <div class="chart-container" data-aos="fade-left" data-aos-delay="150">
+                <div class="chart-header">
+                    <h3>Source Reliability</h3>
+                    <div class="chart-info">
+                        <i class="fas fa-info-circle" title="Reliability score by source"></i>
+                    </div>
+                </div>
+                <canvas id="sourceReliabilityChart"></canvas>
+                <div class="chart-description">
+                    <p>Estimated reliability of news sources to help weigh sentiment impact.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="news-feed" data-aos="fade-up" data-aos-delay="400">
+            <h2>Latest News</h2>
+            <div class="news-articles">
+                <article class="news-card" data-aos="slide-up" data-aos-delay="100">
+                    <div class="news-image">
+                        <img src="https://images.pexels.com/photos/730547/pexels-photo-730547.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Bitcoin News">
+                    </div>
+                    <div class="news-content">
+                        <div class="news-meta">
+                            <span class="news-source">CryptoNews</span>
+                            <span class="news-time">2 hours ago</span>
+                        </div>
+                        <h3>Bitcoin Reaches New Monthly High Amid Institutional Interest</h3>
+                        <p>Major financial institutions continue to show growing interest in Bitcoin as a store of value, driving prices to new monthly highs...</p>
+                        <div class="news-sentiment positive">
+                            <i class="fas fa-arrow-up"></i> Bullish
+                        </div>
+                    </div>
+                </article>
+
+                <article class="news-card" data-aos="slide-up" data-aos-delay="200">
+                    <div class="news-image">
+                        <img src="https://images.pexels.com/photos/844124/pexels-photo-844124.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Crypto Analysis">
+                    </div>
+                    <div class="news-content">
+                        <div class="news-meta">
+                            <span class="news-source">BlockchainToday</span>
+                            <span class="news-time">4 hours ago</span>
+                        </div>
+                        <h3>Technical Analysis: Bitcoin Shows Strong Support at $44K</h3>
+                        <p>Technical indicators suggest Bitcoin has established strong support levels, with analysts predicting continued upward momentum...</p>
+                        <div class="news-sentiment positive">
+                            <i class="fas fa-arrow-up"></i> Bullish
+                        </div>
+                    </div>
+                </article>
+
+                <article class="news-card" data-aos="slide-up" data-aos-delay="300">
+                    <div class="news-image">
+                        <img src="https://images.pexels.com/photos/6801648/pexels-photo-6801648.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Market Analysis">
+                    </div>
+                    <div class="news-content">
+                        <div class="news-meta">
+                            <span class="news-source">MarketWatch</span>
+                            <span class="news-time">6 hours ago</span>
+                        </div>
+                        <h3>Regulatory Clarity Boosts Cryptocurrency Market Confidence</h3>
+                        <p>Recent regulatory developments provide clearer guidelines for cryptocurrency operations, boosting investor confidence across the market...</p>
+                        <div class="news-sentiment positive">
+                            <i class="fas fa-arrow-up"></i> Bullish
+                        </div>
+                    </div>
+                </article>
+
+                <article class="news-card" data-aos="slide-up" data-aos-delay="400">
+                    <div class="news-image">
+                        <img src="https://images.pexels.com/photos/7567443/pexels-photo-7567443.jpeg?auto=compress&cs=tinysrgb&w=400" alt="DeFi News">
+                    </div>
+                    <div class="news-content">
+                        <div class="news-meta">
+                            <span class="news-source">DeFi Pulse</span>
+                            <span class="news-time">8 hours ago</span>
+                        </div>
+                        <h3>DeFi Protocols See Record TVL Growth This Quarter</h3>
+                        <p>Decentralized finance protocols continue to attract significant capital, with total value locked reaching new quarterly records...</p>
+                        <div class="news-sentiment neutral">
+                            <i class="fas fa-minus"></i> Neutral
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- Chatbot -->
+    <div class="chatbot-container" id="chatbot">
+        <div class="chatbot-header" onclick="toggleChat()">
+            <i class="fas fa-comments"></i>
+            <span>AI Assistant</span>
+            <i class="fas fa-chevron-up" id="chatbot-toggle"></i>
+        </div>
+        <div class="chatbot-body" id="chatbot-body">
+            <div class="chat-messages" id="chat-messages">
+                <div class="bot-message">
+                    <div class="message-avatar"><i class="fas fa-robot"></i></div>
+                    <div class="message-content">I can help you understand market news and their potential impact on Bitcoin prices!</div>
+                </div>
+            </div>
+            <div class="chat-input-container">
+                <input type="text" id="chat-input" placeholder="Ask about market news...">
+                <button onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content" data-aos="zoom-in">
+            <span class="close" onclick="closeModal('loginModal')">&times;</span>
+            <h2><i class="fas fa-sign-in-alt"></i> Login</h2>
+            <form class="auth-form">
+                <div class="form-group">
+                    <input type="email" placeholder="Email" required>
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <div class="form-group">
+                    <input type="password" placeholder="Password" required>
+                    <i class="fas fa-lock"></i>
+                </div>
+                <button type="submit" class="auth-btn">Login</button>
+                <p>Don't have an account? <a href="#" onclick="switchToSignup()">Sign up</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div class="modal" id="signupModal">
+        <div class="modal-content" data-aos="zoom-in">
+            <span class="close" onclick="closeModal('signupModal')">&times;</span>
+            <h2><i class="fas fa-user-plus"></i> Sign Up</h2>
+            <form class="auth-form">
+                <div class="form-group">
+                    <input type="text" placeholder="Full Name" required>
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="form-group">
+                    <input type="email" placeholder="Email" required>
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <div class="form-group">
+                    <input type="password" placeholder="Password" required>
+                    <i class="fas fa-lock"></i>
+                </div>
+                <div class="form-group">
+                    <input type="password" placeholder="Confirm Password" data-confirm>
+                    <i class="fas fa-lock"></i>
+                    <button type="button" class="toggle-password" onclick="this.previousElementSibling.type = this.previousElementSibling.type==='password' ? 'text' : 'password'">👁</button>
+                    <div class="form-hint" id="signupConfirmHint"></div>
+                </div>
+                <button type="submit" class="auth-btn">Sign Up</button>
+                <p>Already have an account? <a href="#" onclick="switchToLogin()">Login</a></p>
+            </form>
+        </div>
+    </div>
+
+    <script src="news.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

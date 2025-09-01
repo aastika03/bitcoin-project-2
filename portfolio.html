@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - BitcoinPro</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar" data-aos="fade-down">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fab fa-bitcoin"></i>
+                <span>BitcoinPro</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Dashboard</a></li>
+                <li><a href="analytics.html" class="nav-link">Analytics</a></li>
+                <li><a href="predictions.html" class="nav-link">Predictions</a></li>
+                <li><a href="portfolio.html" class="nav-link active">Portfolio</a></li>
+                <li><a href="news.html" class="nav-link">News</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="theme-toggle" onclick="toggleTheme()">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="login-btn" onclick="showLogin()">Login</button>
+                <button class="signup-btn" onclick="showSignup()">Sign Up</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <section class="page-header" data-aos="fade-up">
+            <h1><i class="fas fa-briefcase"></i> Portfolio Management</h1>
+            <p>Track and manage your cryptocurrency investments with advanced analytics</p>
+        </section>
+
+        <section class="portfolio-summary" data-aos="fade-up" data-aos-delay="200">
+            <div class="summary-card" data-aos="zoom-in" data-aos-delay="100">
+                <div class="summary-icon"><i class="fas fa-wallet"></i></div>
+                <div class="summary-value">$125,430</div>
+                <div class="summary-label">Total Portfolio Value</div>
+                <div class="summary-change positive">+12.5%</div>
+            </div>
+            <div class="summary-card" data-aos="zoom-in" data-aos-delay="200">
+                <div class="summary-icon"><i class="fas fa-chart-line"></i></div>
+                <div class="summary-value">+$13,890</div>
+                <div class="summary-label">Total Profit/Loss</div>
+                <div class="summary-change positive">+12.5%</div>
+            </div>
+            <div class="summary-card" data-aos="zoom-in" data-aos-delay="300">
+                <div class="summary-icon"><i class="fas fa-coins"></i></div>
+                <div class="summary-value">8</div>
+                <div class="summary-label">Assets Held</div>
+                <div class="summary-change neutral">Diversified</div>
+            </div>
+        </section>
+
+        <section class="portfolio-grid" data-aos="fade-up" data-aos-delay="400">
+            <div class="chart-container large">
+                <div class="chart-header">
+                    <h3>Portfolio Performance</h3>
+                    <div class="chart-info">
+                        <i class="fas fa-info-circle" title="Portfolio value over time with animated growth"></i>
+                    </div>
+                </div>
+                <canvas id="portfolioChart"></canvas>
+                <div class="chart-description">
+                    <p>Animated portfolio performance chart showing value growth over time with smooth transitions and interactive tooltips for detailed analysis.</p>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h3>Asset Allocation</h3>
+                    <div class="chart-info">
+                        <i class="fas fa-info-circle" title="Portfolio distribution with rotation effects"></i>
+                    </div>
+                </div>
+                <canvas id="allocationChart"></canvas>
+                <div class="chart-description">
+                    <p>Interactive pie chart with rotation animations showing your asset allocation with hover effects and percentage breakdowns.</p>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h3>Risk Analysis</h3>
+                    <div class="chart-info">
+                        <i class="fas fa-info-circle" title="Portfolio risk metrics with animated gauges"></i>
+                    </div>
+                </div>
+                <canvas id="portfolioRiskChart"></canvas>
+                <div class="chart-description">
+                    <p>Animated risk assessment showing portfolio volatility and risk-adjusted returns with dynamic gauge movements and color coding.</p>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h3>Monthly Returns</h3>
+                    <div class="chart-info">
+                        <i class="fas fa-info-circle" title="Monthly performance with animated bars"></i>
+                    </div>
+                </div>
+                <canvas id="returnsChart"></canvas>
+                <div class="chart-description">
+                    <p>Animated bar chart displaying monthly returns with color-coded performance indicators and smooth scaling animations.</p>
+                </div>
+            </div>
+
+            <!-- Side Chart to fill space after Monthly Returns -->
+            <div class="chart-container" data-aos="fade-left" data-aos-delay="100">
+                <div class="chart-header">
+                    <h3>Sharpe Ratio Trend</h3>
+                    <div class="chart-info">
+                        <i class="fas fa-info-circle" title="Risk-adjusted returns over time"></i>
+                    </div>
+                </div>
+                <canvas id="sharpeChart"></canvas>
+                <div class="chart-description">
+                    <p>Animated line chart tracking the portfolio's Sharpe ratio to complement monthly returns.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="holdings-table" data-aos="fade-up" data-aos-delay="600">
+            <h2>Current Holdings</h2>
+            <div class="table-container">
+                <table class="holdings-table-content">
+                    <thead>
+                        <tr>
+                            <th>Asset</th>
+                            <th>Amount</th>
+                            <th>Value</th>
+                            <th>24h Change</th>
+                            <th>Allocation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr data-aos="fade-right" data-aos-delay="100">
+                            <td><i class="fab fa-bitcoin"></i> Bitcoin</td>
+                            <td>2.5 BTC</td>
+                            <td>$113,075</td>
+                            <td class="positive">+5.2%</td>
+                            <td>90.2%</td>
+                        </tr>
+                        <tr data-aos="fade-right" data-aos-delay="200">
+                            <td><i class="fab fa-ethereum"></i> Ethereum</td>
+                            <td>3.2 ETH</td>
+                            <td>$8,960</td>
+                            <td class="negative">-2.1%</td>
+                            <td>7.1%</td>
+                        </tr>
+                        <tr data-aos="fade-right" data-aos-delay="300">
+                            <td><i class="fas fa-coins"></i> Others</td>
+                            <td>Various</td>
+                            <td>$3,395</td>
+                            <td class="positive">+1.8%</td>
+                            <td>2.7%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Chatbot -->
+    <div class="chatbot-container" id="chatbot">
+        <div class="chatbot-header" onclick="toggleChat()">
+            <i class="fas fa-comments"></i>
+            <span>AI Assistant</span>
+            <i class="fas fa-chevron-up" id="chatbot-toggle"></i>
+        </div>
+        <div class="chatbot-body" id="chatbot-body">
+            <div class="chat-messages" id="chat-messages">
+                <div class="bot-message">
+                    <div class="message-avatar"><i class="fas fa-robot"></i></div>
+                    <div class="message-content">I can help you analyze your portfolio performance and suggest optimizations!</div>
+                </div>
+            </div>
+            <div class="chat-input-container">
+                <input type="text" id="chat-input" placeholder="Ask about portfolio management...">
+                <button onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content" data-aos="zoom-in">
+            <span class="close" onclick="closeModal('loginModal')">&times;</span>
+            <h2><i class="fas fa-sign-in-alt"></i> Login</h2>
+            <form class="auth-form">
+                <div class="form-group">
+                    <input type="email" placeholder="Email" required>
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <div class="form-group">
+                    <input type="password" placeholder="Password" required>
+                    <i class="fas fa-lock"></i>
+                </div>
+                <button type="submit" class="auth-btn">Login</button>
+                <p>Don't have an account? <a href="#" onclick="switchToSignup()">Sign up</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div class="modal" id="signupModal">
+        <div class="modal-content" data-aos="zoom-in">
+            <span class="close" onclick="closeModal('signupModal')">&times;</span>
+            <h2><i class="fas fa-user-plus"></i> Sign Up</h2>
+            <form class="auth-form">
+                <div class="form-group">
+                    <input type="text" placeholder="Full Name" required>
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="form-group">
+                    <input type="email" placeholder="Email" required>
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <div class="form-group">
+                    <input type="password" placeholder="Password" required>
+                    <i class="fas fa-lock"></i>
+                </div>
+                <button type="submit" class="auth-btn">Sign Up</button>
+                <p>Already have an account? <a href="#" onclick="switchToLogin()">Login</a></p>
+            </form>
+        </div>
+    </div>
+
+    <script src="portfolio.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
